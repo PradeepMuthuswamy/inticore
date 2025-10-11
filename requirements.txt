@@ -7,9 +7,9 @@ openpyxl
 
 # 3D file processing
 trimesh
-open3d
 meshio
-pymeshlab
+# pymeshlab requires OpenGL - commented out for Streamlit Cloud
+# pymeshlab
 cascadio
 ifcopenshell
 
@@ -18,7 +18,7 @@ python-magic
 pillow
 
 # 2D file processing
-opencv-python
+opencv-python-headless
 pdf2image
 PyPDF2
 pytesseract

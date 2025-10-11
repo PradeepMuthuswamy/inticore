@@ -10,7 +10,6 @@ from pathlib import Path
 # 3D processing libraries
 try:
     import trimesh
-    import open3d as o3d
     import meshio
     TRIMESH_AVAILABLE = True
 except ImportError:
