@@ -36,10 +36,10 @@ def display_2d_analysis(properties: Dict[str, Any], file_type_name: str, selecte
         if file_type_name == "PDF Document" and TWOD_AVAILABLE:
             images = convert_from_path(file_path, first_page=1, last_page=1, dpi=200)
             if images:
-                st.image(images[0], use_container_width=True)
+                st.image(images[0], width='stretch')
         elif TWOD_AVAILABLE:
             image = Image.open(file_path)
-            st.image(image, use_container_width=True)
+            st.image(image, width='stretch')
     except Exception as e:
         st.error(f"Could not display drawing: {str(e)}")
     
@@ -134,7 +134,7 @@ def display_2d_analysis(properties: Dict[str, Any], file_type_name: str, selecte
             
             if dims_data:
                 dims_df = pd.DataFrame(dims_data)
-                st.dataframe(dims_df, use_container_width=True, hide_index=True)
+                st.dataframe(dims_df, width='stretch', hide_index=True)
     
     elif ai_analysis.get('error'):
         st.warning(f"⚠️ AI Analysis Error: {ai_analysis['error']}")
@@ -1155,7 +1155,7 @@ def display_master_data_tab():
             df = pd.DataFrame(data, columns=column_names)
             
             # Display data
-            st.dataframe(df, use_container_width=True, hide_index=True)
+            st.dataframe(df, width='stretch', hide_index=True)
             
             # Statistics
             col_stat1, col_stat2, col_stat3 = st.columns(3)
@@ -1679,7 +1679,7 @@ def display_master_data_tab():
         # Table schema
         st.markdown("**Table Schema:**")
         schema_df = pd.DataFrame(columns, columns=['Column ID', 'Column Name', 'Data Type', 'Not Null', 'Default', 'Primary Key'])
-        st.dataframe(schema_df, use_container_width=True, hide_index=True)
+        st.dataframe(schema_df, width='stretch', hide_index=True)
         
         # Sample queries
         st.markdown("**Sample Queries:**")
@@ -1864,7 +1864,7 @@ SELECT DISTINCT {column_names[1]} FROM {table_name};
                 conn.close()
                 
                 stats_df = pd.DataFrame(stats)
-                st.dataframe(stats_df, use_container_width=True, hide_index=True)
+                st.dataframe(stats_df, width='stretch', hide_index=True)
                 
             except Exception as e:
                 st.error(f"❌ Stats failed: {str(e)}")
